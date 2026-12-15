@@ -1,0 +1,30 @@
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk$ ls
+cisstLog-2026-12-15-15-18-54.txt  cisstLog-2026-12-15-15-19-08.txt  cisstLog.txt  dvrk_config_itb  dvrk.repos  my_dvrk_control  patches  README.md
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk$ cd dvrk_config_itb/
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk/dvrk_config_itb$ ls
+CMakeLists.txt  itb-dVRK  package.xml
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk/dvrk_config_itb$ cd itb-dVRK/
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk/dvrk_config_itb/itb-dVRK$ ls
+ECM-337141.json   sawRobotIO1394-ECM-337141.json                            sawRobotIO1394-PSM2-846669.json                           sawRobotIO1394-SUJ-Si-PSM2-846669.json
+PSM1-292402.json  sawRobotIO1394-ECM-337141-PotentiometerLookupTable.json   sawRobotIO1394-PSM2-846669-PotentiometerLookupTable.json  system-ECM.json
+PSM2-846669.json  sawRobotIO1394-PSM1-292402.json                           sawRobotIO1394-SUJ-Si-ECM-337141.json                     system-PSM1.json
+README.md         sawRobotIO1394-PSM1-292402-PotentiometerLookupTable.json  sawRobotIO1394-SUJ-Si-PSM1-292402.json                    system-PSM2.json
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk/dvrk_config_itb/itb-dVRK$ cd ..
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk/dvrk_config_itb$ cd ..
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk$ ros2 run dvrk_robot dvrk_system -j dvrk_config_itb/itb-dVRK/system-PSM2.json
+Options provided:
+ - json configuration file [dvrk_config_itb/itb-dVRK/system-PSM2.json]
+Using file: dVRK system JSON configuration file: dvrk_config_itb/itb-dVRK/system-PSM2.json
+Server IP: 169.254.0.100, Port: 1394
+Broadcast IP: 169.254.255.255
+Multicast IP: 224.0.0.100
+InitNodes: failed to read hardware version for hub/bridge board
+BasePort::ScanNodes: building node map for 0 nodes:
+BasePort::ScanNodes: found 0 boards
+Initialization failed
+BasePort::SetProtocol: system running with broadcast query, read, and write
+-W Class cmnPath: Couldn't find file "sawRobotIO1394-PSM2-846669-PotentiometerLookupTable.json" in path /home/softrobotitb/ros2_ws/src/ftmd-itb-dvrk
+E- Class mtsRobotIO1394: File: mtsRobot1394.cpp Line: 784 -  Unable to find the potentiometer lookup table file "sawRobotIO1394-PSM2-846669-PotentiometerLookupTable.json" for PSM2 in path /home/softrobotitb/ros2_ws/src/ftmd-itb-dvrk
+[ros2run]: Process exited with failure 1
+softrobotitb@softrobotitbcomputer:~/ros2_ws/src/ftmd-itb-dvrk$ 
+

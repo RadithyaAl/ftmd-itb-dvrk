@@ -12,7 +12,7 @@
                 {
                     "actuator_id": 0,
                     "axis_id": 0,
-                    "board_id": 6,
+                    "board_id": 7,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -42,7 +42,7 @@
                 {
                     "actuator_id": 1,
                     "axis_id": 1,
-                    "board_id": 6,
+                    "board_id": 7,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -72,7 +72,7 @@
                 {
                     "actuator_id": 2,
                     "axis_id": 2,
-                    "board_id": 6,
+                    "board_id": 7,
                     "joint_type": "PRISMATIC",
                     "drive": {
                         "current_to_bits": {
@@ -102,7 +102,7 @@
                 {
                     "actuator_id": 3,
                     "axis_id": 3,
-                    "board_id": 6,
+                    "board_id": 7,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -132,7 +132,7 @@
                 {
                     "actuator_id": 4,
                     "axis_id": 4,
-                    "board_id": 6,
+                    "board_id": 7,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -162,7 +162,7 @@
                 {
                     "actuator_id": 5,
                     "axis_id": 5,
-                    "board_id": 6,
+                    "board_id": 7,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -192,7 +192,7 @@
                 {
                     "actuator_id": 6,
                     "axis_id": 6,
-                    "board_id": 6,
+                    "board_id": 7,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -223,7 +223,7 @@
             "brakes": [
                 {
                     "axis_id": 7,
-                    "board_id": 6,
+                    "board_id": 7,
                     "drive": {
                         "current_to_bits": {
                             "offset": 32768.0,
@@ -242,7 +242,7 @@
                 },
                 {
                     "axis_id": 8,
-                    "board_id": 6,
+                    "board_id": 7,
                     "drive": {
                         "current_to_bits": {
                             "offset": 32768.0,
@@ -261,7 +261,7 @@
                 },
                 {
                     "axis_id": 9,
-                    "board_id": 6,
+                    "board_id": 7,
                     "drive": {
                         "current_to_bits": {
                             "offset": -32768.0,
@@ -324,14 +324,14 @@
     ],
     "dallas_chips": [
         {
-            "board_id": 6,
+            "board_id": 7,
             "name": "PSM2_dallas"
         }
     ],
     "digital_inputs": [
         {
             "bit_id": 1,
-            "board_id": 6,
+            "board_id": 7,
             "debounce_time": 0.01,
             "name": "PSM2_SUJ_clutch_2",
             "pressed_value": false,
@@ -340,7 +340,7 @@
         },
         {
             "bit_id": 4,
-            "board_id": 6,
+            "board_id": 7,
             "debounce_time": 0.01,
             "name": "PSM2_SUJ_clutch",
             "pressed_value": false,
@@ -349,7 +349,7 @@
         },
         {
             "bit_id": 9,
-            "board_id": 6,
+            "board_id": 7,
             "debounce_time": 1.5,
             "name": "PSM2_tool",
             "pressed_value": false,
@@ -358,7 +358,7 @@
         },
         {
             "bit_id": 10,
-            "board_id": 6,
+            "board_id": 7,
             "debounce_time": 1.6,
             "name": "PSM2_adapter",
             "pressed_value": false,
@@ -367,7 +367,7 @@
         },
         {
             "bit_id": 13,
-            "board_id": 6,
+            "board_id": 7,
             "debounce_time": 0.01,
             "name": "PSM2_arm_clutch",
             "pressed_value": false,
@@ -378,7 +378,7 @@
     "digital_outputs": [
         {
             "bit_id": 0,
-            "board_id": 6,
+            "board_id": 7,
             "name": "PSM2_SUJ_brake"
         }
     ]

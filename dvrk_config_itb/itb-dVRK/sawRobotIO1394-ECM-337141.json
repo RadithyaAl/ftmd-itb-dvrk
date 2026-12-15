@@ -12,7 +12,7 @@
                 {
                     "actuator_id": 0,
                     "axis_id": 0,
-                    "board_id": 6,
+                    "board_id": 8,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -42,7 +42,7 @@
                 {
                     "actuator_id": 1,
                     "axis_id": 1,
-                    "board_id": 6,
+                    "board_id": 8,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -72,7 +72,7 @@
                 {
                     "actuator_id": 2,
                     "axis_id": 2,
-                    "board_id": 6,
+                    "board_id": 8,
                     "joint_type": "PRISMATIC",
                     "drive": {
                         "current_to_bits": {
@@ -102,7 +102,7 @@
                 {
                     "actuator_id": 3,
                     "axis_id": 3,
-                    "board_id": 6,
+                    "board_id": 8,
                     "joint_type": "REVOLUTE",
                     "drive": {
                         "current_to_bits": {
@@ -133,7 +133,7 @@
             "brakes": [
                 {
                     "axis_id": 7,
-                    "board_id": 6,
+                    "board_id": 8,
                     "drive": {
                         "current_to_bits": {
                             "offset": 32768.0,
@@ -152,7 +152,7 @@
                 },
                 {
                     "axis_id": 8,
-                    "board_id": 6,
+                    "board_id": 8,
                     "drive": {
                         "current_to_bits": {
                             "offset": 32768.0,
@@ -171,7 +171,7 @@
                 },
                 {
                     "axis_id": 9,
-                    "board_id": 6,
+                    "board_id": 8,
                     "drive": {
                         "current_to_bits": {
                             "offset": -32768.0,
@@ -220,7 +220,7 @@
     "digital_inputs": [
         {
             "bit_id": 4,
-            "board_id": 6,
+            "board_id": 8,
             "debounce_time": 0.01,
             "name": "ECM_SUJ_clutch",
             "pressed_value": false,
@@ -229,7 +229,7 @@
         },
         {
             "bit_id": 13,
-            "board_id": 6,
+            "board_id": 8,
             "debounce_time": 0.01,
             "name": "ECM_arm_clutch",
             "pressed_value": false,
@@ -238,7 +238,7 @@
         },
         {
             "bit_id": 16,
-            "board_id": 6,
+            "board_id": 8,
             "debounce_time": 0.01,
             "name": "ECM_SUJ_clutch_2",
             "pressed_value": false,
@@ -249,7 +249,7 @@
     "digital_outputs": [
         {
             "bit_id": 0,
-            "board_id": 6,
+            "board_id": 8,
             "name": "ECM_SUJ_brake"
         }
     ]
