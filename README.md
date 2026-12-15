@@ -12,15 +12,26 @@ Repository of the dVRK at FTMD, Bandung Institute of Technology (ITB).
 
 The upstream dVRK code is **not** stored here. It is pulled in from the `dvrk.repos` file.
 
+## Environment
+
+ROS 2 **Jazzy** on Ubuntu 24.04. On our machines ROS runs inside a distrobox container,
+so every build/run command must be done inside it:
+
+```bash
+distrobox enter dvrk-env
+source /opt/ros/jazzy/setup.bash
+```
+
 ## Set up a workspace from scratch
 
 ```bash
+# inside the dvrk-env distrobox
 sudo apt install python3-vcstool python3-colcon-common-extensions
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
 git clone git@github.com:RadithyaAl/ftmd-itb-dvrk.git
 vcs import --input ftmd-itb-dvrk/dvrk.repos
 cd ~/ros2_ws
-colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
 ```
 
@@ -29,6 +40,7 @@ Follow the official dVRK docs for system dependencies (https://dvrk.readthedocs.
 ## Running
 
 ```bash
+# inside the dvrk-env distrobox, after: source ~/ros2_ws/install/setup.bash
 # dVRK console with the ITB config
 ros2 run dvrk_robot dvrk_system -j install/dvrk_config_itb/share/itb-dVRK/system-PSM1.json
 
