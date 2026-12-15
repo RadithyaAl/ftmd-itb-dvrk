@@ -1,2 +1,46 @@
 # ftmd-itb-dvrk
-repository of dvrk ftmd at Bandung Institute of Technology
+
+Repository of the dVRK at FTMD, Bandung Institute of Technology (ITB).
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `my_dvrk_control/` | ROS 2 Python package: PSM teleoperation with keyboard and gamepad (`servo_jp` / `servo_cp`) |
+| `dvrk_config_itb/` | ITB system configs and potentiometer calibration results |
+| `dvrk.repos` | Upstream dVRK stack (cisst-saw, crtk, dvrk), pinned to the exact commits we use |
+
+The upstream dVRK code is **not** stored here. It is pulled in from the `dvrk.repos` file.
+
+## Set up a workspace from scratch
+
+```bash
+sudo apt install python3-vcstool python3-colcon-common-extensions
+mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
+git clone git@github.com:RadithyaAl/ftmd-itb-dvrk.git
+vcs import --input ftmd-itb-dvrk/dvrk.repos
+cd ~/ros2_ws
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+source install/setup.bash
+```
+
+Follow the official dVRK docs for system dependencies (https://dvrk.readthedocs.io).
+
+## Running
+
+```bash
+# dVRK console with the ITB config
+ros2 run dvrk_robot dvrk_system -j install/dvrk_config_itb/share/itb-dVRK/system-PSM1.json
+
+# PSM control
+ros2 run my_dvrk_control psm_gamepad
+ros2 run my_dvrk_control psm_keyboard
+ros2 run my_dvrk_control psm_keyboard_cp
+```
+
+## Updating the pinned upstream versions
+
+```bash
+cd ~/ros2_ws/src
+vcs export --exact cisst-saw crtk dvrk > ftmd-itb-dvrk/dvrk.repos
+```

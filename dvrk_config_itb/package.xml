@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dvrk_config_itb</name>
+  <version>0.1.0</version>
+  <description>dVRK configuration files for the ITB (FTMD) system, including potentiometer calibration results</description>
+  <maintainer email="alhamdikaradit@gmail.com">radithya</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

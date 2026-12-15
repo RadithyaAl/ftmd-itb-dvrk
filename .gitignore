@@ -1,0 +1,19 @@
+# colcon / ROS 2
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# dVRK runtime logs
+cisstLog*.txt
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

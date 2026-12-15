@@ -1,0 +1,83 @@
+# Upstream dVRK stack pinned to the exact commits used on this setup.
+# Import with:  cd ~/ros2_ws/src && vcs import --input ftmd-itb-dvrk/dvrk.repos
+repositories:
+  cisst-saw/cisst:
+    type: git
+    url: https://github.com/jhu-cisst/cisst.git
+    version: 5ffd602c6f519ccd58c3a51d346b72d7da49671b
+  cisst-saw/cisstNetlib:
+    type: git
+    url: https://github.com/jhu-cisst/cisstNetlib.git
+    version: e8eb1f9ed44ac77184146f28fa37f166d9999f45
+  cisst-saw/cisst-ros:
+    type: git
+    url: https://github.com/jhu-cisst/cisst-ros.git
+    version: 014c9abaaeeb4051b69a8742f40cc944facb7e88
+  cisst-saw/sawControllers:
+    type: git
+    url: https://github.com/jhu-saw/sawControllers.git
+    version: b3b78f965eeb8371567e9532b6ace07dfd308b9a
+  cisst-saw/sawIntuitiveResearchKit:
+    type: git
+    url: https://github.com/jhu-dvrk/sawIntuitiveResearchKit.git
+    version: 7435458dc847b95b9ff77723b33e4a177cfa4f43
+  cisst-saw/sawKeyboard:
+    type: git
+    url: https://github.com/jhu-saw/sawKeyboard.git
+    version: c3742002bc4c56277180313c665c9f0997cd2566
+  cisst-saw/sawRobotIO1394:
+    type: git
+    url: https://github.com/jhu-saw/sawRobotIO1394.git
+    version: 8b43c3398d783d569efa6e98485445794ef239e3
+  cisst-saw/sawTextToSpeech:
+    type: git
+    url: https://github.com/jhu-saw/sawTextToSpeech.git
+    version: bb9bd2c6f1a1e8f079dcc981a4776948d64321e7
+  crtk/crtk_matlab_client:
+    type: git
+    url: https://github.com/collaborative-robotics/ros2_crtk_matlab_client.git
+    version: ae6a0d9934e520378d1ba0fa38b5a319b0ddaf3a
+  crtk/crtk_msgs:
+    type: git
+    url: https://github.com/collaborative-robotics/crtk_msgs.git
+    version: 14b04fcf0d5f3fe32d2b4d0dddd3d247a60e37c3
+  crtk/crtk_python_client:
+    type: git
+    url: https://github.com/collaborative-robotics/crtk_python_client.git
+    version: d002e285464438ab5c84200982d32bf62cd28758
+  dvrk/dvrk_camera_registration:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_camera_registration.git
+    version: 1d96c8b4598dbec66d41933d799c8ec4d601631c
+  dvrk/dvrk_config_jhu:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_config_jhu.git
+    version: 7fe6edb3e4286e797431c25150303e56bb2ae052
+  dvrk/dvrk_console:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_console.git
+    version: 34570e511aae975d4ac3a2d4e4a9bd1d316326c9
+  dvrk/dvrk_data:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_data.git
+    version: 3f1254d944301922598aa6acce2c16294bc57a97
+  dvrk/dvrk-gravity-compensation:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk-gravity-compensation.git
+    version: a63b27e92ac37adbbfdfb5eb9459941a012f1d65
+  dvrk/dvrk_matlab:
+    type: git
+    url: https://github.com/jhu-dvrk/ros2_dvrk_matlab.git
+    version: a5496f22cb76bc9bde580cb2ce99bbf09a889d70
+  dvrk/dvrk_model:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_model.git
+    version: 90472a933995acaa88d84eb5c58aeee4cd17e9f3
+  dvrk/dvrk_python:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_python.git
+    version: 2b0babcfd9d3ebf5739a1a97153c56cadf389631
+  dvrk/dvrk_video:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_video.git
+    version: 3d0f460e82bb39c5ad68f124e423509377956dee
