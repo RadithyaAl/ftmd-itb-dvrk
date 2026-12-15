@@ -1,0 +1,27 @@
+{
+  "$id": "dvrk-system.schema.json",
+  "$version": "1",
+  "component_manager": {
+    "components": [
+      {"shared-library": "dvrk_arm_from_ros", "class-name": "dvrk_psm_from_ros", "constructor-arg": {"Name": "PSM1", "Period": 0.01}},
+      {"shared-library": "dvrk_arm_from_ros", "class-name": "dvrk_arm_from_ros", "constructor-arg": {"Name": "MTMR", "Period": 0.01}},
+      {"shared-library": "dvrk_arm_from_ros", "class-name": "dvrk_arm_from_ros", "constructor-arg": {"Name": "ECM", "Period": 0.01}}
+    ]
+  },
+  "arms": [
+    {"name": "PSM1", "type": "PSM_GENERIC", "component": "PSM1", "interface": "PSM1", "skip_ROS_bridge": false},
+    {"name": "MTMR", "type": "MTM_GENERIC", "component": "MTMR", "interface": "MTMR", "skip_ROS_bridge": false},
+    {"name": "ECM", "type": "ECM_GENERIC", "component": "ECM", "interface": "ECM", "skip_ROS_bridge": false}
+  ],
+  "consoles": [
+    {
+      "name": "console",
+      "teleop_PSMs": [
+        {
+          "MTM": "MTMR",
+          "PSM": "PSM1"
+        }
+      ]
+    }
+  ]
+}

@@ -81,3 +81,20 @@ repositories:
     type: git
     url: https://github.com/jhu-dvrk/dvrk_video.git
     version: 3d0f460e82bb39c5ad68f124e423509377956dee
+  # simulation stack (lab PC); local changes are kept in patches/
+  dvrk_arm_description:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_arm_description.git
+    version: dcdf420f584ce1026c6ffca9e34dcbf99682c35a
+  dvrk_simulator_base:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_simulator_base.git
+    version: 6d8ce1e8c959bd67b86db5d9db9784406f1be453
+  dvrk_pybullet:
+    type: git
+    url: https://github.com/jhu-dvrk/dvrk_pybullet.git
+    version: 1cf4009aefd62c24381dac46391098c6cc1e4ac7
+  sawOpenXR:
+    type: git
+    url: https://github.com/jhu-saw/sawOpenXR.git
+    version: 44192fecbdf94998c1e820bcf02baed9ad581642

@@ -3,11 +3,15 @@
 <package format="3">
   <name>my_dvrk_control</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>dVRK PSM teleoperation (keyboard, gamepad) and helper nodes</description>
   <maintainer email="alhamdikaradit@gmail.com">radithya</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-evdev</exec_depend>
+  <exec_depend>python3-pynput</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

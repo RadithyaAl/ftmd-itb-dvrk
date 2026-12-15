@@ -1,0 +1,207 @@
+diff --git a/dvrk_pybullet/configuration.py b/dvrk_pybullet/configuration.py
+index a584ffa..e47eb71 100644
+--- a/dvrk_pybullet/configuration.py
++++ b/dvrk_pybullet/configuration.py
+@@ -11,7 +11,7 @@ import yaml
+ 
+ from ament_index_python.packages import get_package_share_directory
+ 
+-from dvrk_simulator_base.config import RobotConfig, load_robot_config
++from dvrk_arm_description.config import RobotConfig, load_robot_config
+ from dvrk_simulator_base.scene import SceneConfig, SceneResolver, load_scene_config
+ 
+ 
+diff --git a/dvrk_pybullet/node.py b/dvrk_pybullet/node.py
+index e22c05f..6f39510 100644
+--- a/dvrk_pybullet/node.py
++++ b/dvrk_pybullet/node.py
+@@ -36,7 +36,7 @@ from dvrk_simulator_base.command_validation import (
+     joint_positions_from_message,
+     pose_from_message,
+ )
+-from dvrk_simulator_base.config import RobotConfig
++from dvrk_arm_description.config import RobotConfig
+ from dvrk_simulator_base.ros_messages import (
+     joint_state_message,
+     operating_state_message,
+diff --git a/dvrk_pybullet/runtime.py b/dvrk_pybullet/runtime.py
+index 3522739..49811ff 100644
+--- a/dvrk_pybullet/runtime.py
++++ b/dvrk_pybullet/runtime.py
+@@ -8,7 +8,7 @@ import time
+ 
+ import numpy as np
+ 
+-from dvrk_simulator_base.config import RobotConfig
++from dvrk_arm_description.config import RobotConfig
+ from dvrk_simulator_base.command_mailbox import CommandMailboxes
+ from dvrk_simulator_base.operating_state import CRTKOperatingState
+ from dvrk_simulator_base.rotations import quaternion_matrix_xyzw
+diff --git a/dvrk_pybullet/world_runtime.py b/dvrk_pybullet/world_runtime.py
+index 1d15ba5..24a245a 100644
+--- a/dvrk_pybullet/world_runtime.py
++++ b/dvrk_pybullet/world_runtime.py
+@@ -8,7 +8,7 @@ from typing import Mapping
+ import numpy as np
+ 
+ from dvrk_simulator_base.command_mailbox import CommandMailboxes
+-from dvrk_simulator_base.config import RobotConfig
++from dvrk_arm_description.config import RobotConfig
+ from dvrk_simulator_base.snapshots import ArmSnapshot
+ from dvrk_simulator_base.scene import SceneObject
+ 
+diff --git a/launch/open_xr.launch.py b/launch/open_xr.launch.py
+index 127d916..c1c19e4 100644
+--- a/launch/open_xr.launch.py
++++ b/launch/open_xr.launch.py
+@@ -1,101 +1,38 @@
+-"""Start the PyBullet patient cart and the optional Quest/OpenXR console."""
+-
+-from __future__ import annotations
+-
+ from pathlib import Path
+-
+ from ament_index_python.packages import get_package_share_directory
+ from launch import LaunchDescription
+-from launch.actions import DeclareLaunchArgument, EmitEvent, RegisterEventHandler
+-from launch.event_handlers import OnProcessExit
+-from launch.events import Shutdown
++from launch.actions import DeclareLaunchArgument
+ from launch.substitutions import LaunchConfiguration
+ from launch_ros.actions import Node
+ 
+-
+ def generate_launch_description():
+     package_share = Path(get_package_share_directory("dvrk_pybullet"))
+     open_xr_directory = package_share / "share" / "open-xr"
+-    simulator_config = open_xr_directory / "pybullet.yaml"
+-    scene = package_share / "share" / "scenes" / "ECM_PSM1_PSM2_PSM3.yaml"
+-    system_config = (
+-        open_xr_directory / "system-MTML-MTMR-OpenXR-patient-cart-ROS.json"
+-    )
+-    overlay_config = open_xr_directory / "dvrk-console-overlay.json"
++    
+     simulator = Node(
+         package="dvrk_pybullet",
+         executable="simulator_node",
+         output="screen",
+         arguments=[
+-            "--config", str(simulator_config),
+-            "--scene", str(scene),
+-            "--scene", LaunchConfiguration("scene"),
+-            "--gui", LaunchConfiguration("gui"),
++            "--config", str(open_xr_directory / "pybullet.yaml"),
++            "--scene", str(package_share / "share" / "scenes" / "ECM_PSM1_PSM2_PSM3.yaml"),
++            "--gui", "true" # KITA PAKSA GUI MENYALA
+         ],
+     )
++
+     dvrk_system = Node(
+         package="dvrk_robot",
+         executable="dvrk_system",
+-        name="dvrk_system",
+         output="screen",
+         cwd=str(open_xr_directory),
+-        arguments=["--json-config", str(system_config)],
+-    )
+-    console_overlay = Node(
+-        package="dvrk_console",
+-        executable="stereo_display",
+-        name="pybullet_console_overlay",
+-        output="screen",
+-        arguments=["-c", str(overlay_config)],
++        arguments=["--json-config", str(open_xr_directory / "system-Keyboard-patient-cart-ROS.json")],
+     )
++
+     start_system = Node(
+         package="dvrk_simulator_base",
+         executable="start_dvrk_system",
+         output="screen",
+-        arguments=["--console", LaunchConfiguration("console")],
++        arguments=["--console", "console"],
+     )
+ 
+-    stop_with_simulator = RegisterEventHandler(
+-        OnProcessExit(
+-            target_action=simulator,
+-            on_exit=[EmitEvent(event=Shutdown(reason="PyBullet simulator exited"))],
+-        )
+-    )
+-    stop_with_console = RegisterEventHandler(
+-        OnProcessExit(
+-            target_action=dvrk_system,
+-            on_exit=[EmitEvent(event=Shutdown(reason="dvrk_system exited"))],
+-        )
+-    )
+-    stop_with_overlay = RegisterEventHandler(
+-        OnProcessExit(
+-            target_action=console_overlay,
+-            on_exit=[EmitEvent(event=Shutdown(reason="console video overlay exited"))],
+-        )
+-    )
+-    return LaunchDescription(
+-        [
+-            DeclareLaunchArgument(
+-                "scene",
+-                default_value="tray_cubes.yaml",
+-                description="Exercise scene YAML path or installed exercise filename",
+-            ),
+-            DeclareLaunchArgument(
+-                "console",
+-                default_value="console",
+-                description="dVRK console ROS namespace",
+-            ),
+-            DeclareLaunchArgument(
+-                "gui",
+-                default_value="false",
+-                description="show the local PyBullet debug GUI",
+-            ),
+-            simulator,
+-            console_overlay,
+-            dvrk_system,
+-            start_system,
+-            stop_with_simulator,
+-            stop_with_console,
+-            stop_with_overlay,
+-        ]
+-    )
++    return LaunchDescription([simulator, dvrk_system, start_system])
+diff --git a/test/test_node.py b/test/test_node.py
+index 44fc72d..8a7d297 100644
+--- a/test/test_node.py
++++ b/test/test_node.py
+@@ -7,7 +7,7 @@ from crtk_msgs.msg import StringStamped
+ from geometry_msgs.msg import PoseStamped
+ from sensor_msgs.msg import JointState
+ 
+-from dvrk_simulator_base.config import JointConfig, RobotConfig
++from dvrk_arm_description.config import JointConfig, RobotConfig
+ from dvrk_simulator_base.scene import SceneCamera
+ 
+ import dvrk_pybullet.node as node_module
+diff --git a/test/test_runtime.py b/test/test_runtime.py
+index 2be2ce8..70919ab 100644
+--- a/test/test_runtime.py
++++ b/test/test_runtime.py
+@@ -1,7 +1,7 @@
+ import numpy as np
+ import pytest
+ 
+-from dvrk_simulator_base.config import JointConfig, RobotConfig
++from dvrk_arm_description.config import JointConfig, RobotConfig
+ from dvrk_simulator_base.types import Pose
+ 
+ import dvrk_pybullet.runtime as runtime_module
+diff --git a/test/test_world_runtime.py b/test/test_world_runtime.py
+index 25ced2c..641971d 100644
+--- a/test/test_world_runtime.py
++++ b/test/test_world_runtime.py
+@@ -2,7 +2,7 @@ from pathlib import Path
+ import pytest
+ 
+ from dvrk_simulator_base.command_mailbox import CommandMailboxes
+-from dvrk_simulator_base.config import load_robot_config
++from dvrk_arm_description.config import load_robot_config
+ 
+ from dvrk_pybullet.runtime import RuntimeOptions
+ from dvrk_pybullet.world_runtime import PyBulletWorldRuntime
