@@ -41,22 +41,51 @@ Follow the official dVRK docs for system dependencies (https://dvrk.readthedocs.
 
 ## Running
 
+Source the workspace first (on the laptop, inside the `dvrk-env` distrobox):
+
 ```bash
-# inside the dvrk-env distrobox, after: source ~/ros2_ws/install/setup.bash
-# dVRK console with the ITB config
-# must run FROM the config folder: the pot lookup table is only searched in the working directory
+source ~/ros2_ws/install/setup.bash
+```
+
+### Simulation (no hardware)
+
+Simulated PSM1 (Si) with RViz:
+
+```bash
+ros2 launch dvrk_model arm.launch.py arm:=PSM1 generation:=Si
+```
+
+### Real robot (ITB config)
+
+Must be run **from the config folder**: the potentiometer lookup table is only
+searched in the working directory.
+
+```bash
 cd ~/ros2_ws/src/ftmd-itb-dvrk/dvrk_config_itb/itb-dVRK
 ros2 run dvrk_robot dvrk_system -j system-PSM2.json
+```
 
-# PSM control
-# arm defaults to PSM1; pass the arm you're using
-ros2 run my_dvrk_control psm_gamepad --arm PSM2
-ros2 run my_dvrk_control psm_keyboard PSM2
+### Controlling the PSM (`my_dvrk_control`)
+
+In a second terminal, with the simulation or the real robot running:
+
+```bash
+ros2 run my_dvrk_control psm_keyboard_cp
+```
+
+The arm defaults to PSM1 (matches the simulation above). For another arm, pass its name:
+
+```bash
 ros2 run my_dvrk_control psm_keyboard_cp PSM2
+ros2 run my_dvrk_control psm_keyboard PSM2
+ros2 run my_dvrk_control psm_gamepad --arm PSM2   # needs python3-evdev + user in 'input' group
+```
 
-# simulator / tools
-ros2 run my_dvrk_control keyboard_dvrk     # needs python3-pynput
-ros2 run my_dvrk_control dvrk_controller
+### Other tools
+
+```bash
+ros2 run my_dvrk_control keyboard_dvrk     # keyboard teleop for the PyBullet sim, needs python3-pynput
+ros2 run my_dvrk_control dvrk_controller   # lists dVRK topics
 ```
 
 ## Updating the pinned upstream versions
