@@ -27,7 +27,7 @@ setup(
             'psm_test = my_dvrk_control.psm_test:main',
             'psm_keyboard = my_dvrk_control.psm_keyboard:main',
             'psm_keyboard_cp = my_dvrk_control.psm_keyboard_cp:main',
-	    'psm_gamepad = my_dvrk_control.psm_gamepad:main',
+            'psm_gamepad = my_dvrk_control.psm_gamepad:main',
         ],
     },
 )

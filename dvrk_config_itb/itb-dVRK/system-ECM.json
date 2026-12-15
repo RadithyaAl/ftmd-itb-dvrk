@@ -1,0 +1,22 @@
+{
+    // see https://dvrk.readthedocs.io
+    "$id": "dvrk-system.schema.json",
+    "$version": "1",
+    "IOs":
+    [
+        {
+            "name": "IO1",
+            "port": "udp" // fw, udpfw or udp
+        }
+    ]
+    ,
+    "arms":
+    [
+        {
+            "name": "ECM",
+            "type": "ECM",
+            "serial": "337141",
+            "IO": "IO1" // defined in IOs
+        }
+    ]
+}

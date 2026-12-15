@@ -7,7 +7,7 @@ Repository of the dVRK at FTMD, Bandung Institute of Technology (ITB).
 | Path | What it is |
 |---|---|
 | `my_dvrk_control/` | ROS 2 Python package: PSM teleoperation with keyboard and gamepad (`servo_jp` / `servo_cp`) |
-| `dvrk_config_itb/` | ITB system configs and potentiometer calibration results |
+| `dvrk_config_itb/` | ITB system configs (PSM1, PSM2, ECM) and potentiometer calibration results |
 | `dvrk.repos` | Upstream dVRK stack (cisst-saw, crtk, dvrk), pinned to the exact commits we use |
 
 The upstream dVRK code is **not** stored here. It is pulled in from the `dvrk.repos` file.
@@ -42,12 +42,13 @@ Follow the official dVRK docs for system dependencies (https://dvrk.readthedocs.
 ```bash
 # inside the dvrk-env distrobox, after: source ~/ros2_ws/install/setup.bash
 # dVRK console with the ITB config
-ros2 run dvrk_robot dvrk_system -j install/dvrk_config_itb/share/itb-dVRK/system-PSM1.json
+ros2 run dvrk_robot dvrk_system -j $(ros2 pkg prefix dvrk_config_itb)/share/itb-dVRK/system-PSM2.json
 
 # PSM control
-ros2 run my_dvrk_control psm_gamepad
-ros2 run my_dvrk_control psm_keyboard
-ros2 run my_dvrk_control psm_keyboard_cp
+# arm defaults to PSM1; pass the arm you're using
+ros2 run my_dvrk_control psm_gamepad --arm PSM2
+ros2 run my_dvrk_control psm_keyboard PSM2
+ros2 run my_dvrk_control psm_keyboard_cp PSM2
 ```
 
 ## Updating the pinned upstream versions
