@@ -44,7 +44,9 @@ Follow the official dVRK docs for system dependencies (https://dvrk.readthedocs.
 ```bash
 # inside the dvrk-env distrobox, after: source ~/ros2_ws/install/setup.bash
 # dVRK console with the ITB config
-ros2 run dvrk_robot dvrk_system -j $(ros2 pkg prefix dvrk_config_itb)/share/itb-dVRK/system-PSM2.json
+# must run FROM the config folder: the pot lookup table is only searched in the working directory
+cd ~/ros2_ws/src/ftmd-itb-dvrk/dvrk_config_itb/itb-dVRK
+ros2 run dvrk_robot dvrk_system -j system-PSM2.json
 
 # PSM control
 # arm defaults to PSM1; pass the arm you're using
